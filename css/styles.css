@@ -1,0 +1,157 @@
+/* Custom CSS for Elijah's Portfolio */
+
+/* Font Family */
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Navigation Styles */
+.nav-link {
+    @apply text-slate-700 hover:text-blue-600 transition-colors duration-300 font-medium py-2 px-3;
+}
+
+.nav-link:hover {
+    @apply text-blue-600;
+}
+
+/* Active navigation link indicator */
+.nav-link.active {
+    @apply text-blue-600;
+}
+
+/* Mobile Navigation Styles */
+.mobile-nav-link {
+    @apply flex items-center space-x-3 text-slate-700 hover:text-blue-600 hover:bg-slate-50 px-4 py-3 rounded-lg transition-all duration-200 font-medium;
+}
+
+.mobile-nav-link:hover {
+    @apply text-blue-600 bg-slate-50;
+}
+
+/* Hamburger Animation */
+.hamburger-icon.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-icon.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-icon.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Mobile Menu Animation */
+.mobile-menu-open {
+    transform: translateX(0) !important;
+}
+
+.mobile-overlay-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Enhanced Mobile Menu Background */
+#mobile-menu {
+    background: #ffffff;
+    border-left: 1px solid #e2e8f0;
+}
+
+/* Mobile Menu Content Area Background */
+#mobile-menu .p-6 {
+    background: #f8fafc;
+    border-radius: 0;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navbar Scroll Effect */
+.navbar-scrolled {
+    @apply bg-white/95 shadow-sm;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Focus States for Accessibility */
+button:focus,
+a:focus {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Projects Section Styles */
+#projectsSlider {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+@media (max-width: 767px) {
+    #projectsSlider {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #projectsSlider > div {
+        scroll-snap-align: center;
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+    }
+    
+    .project-card-container {
+        width: 100vw;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 768px) {
+    .container {
+        @apply px-4;
+    }
+}
+
+/* Ensure touch targets are at least 44px */
+@media (max-width: 768px) {
+
+    button,
+    .mobile-nav-link {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Mobile Hero Section Optimization */
+    #home {
+        height: 100vh;
+        height: 100dvh; /* Use dynamic viewport height where supported */
+    }
+    
+    /* Adjust text sizes for better mobile fit */
+    #home h1 {
+        line-height: 1.1;
+    }
+    
+    #home p {
+        line-height: 1.4;
+    }
+}
